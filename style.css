@@ -1,0 +1,69 @@
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(fonts/outfit-400.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(fonts/outfit-600.woff2) format("woff2")}
+:root{--magenta:#EC008C;--ink:#231F20;--paper:#fffaf7;--muted:#5d5659;--loop:9s;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow-x:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.halo{position:fixed;width:70vmax;height:70vmax;border-radius:50%;z-index:-2;pointer-events:none;background:radial-gradient(closest-side,rgba(236,0,140,.17),rgba(236,0,140,0));animation:drift 16s ease-in-out infinite alternate}
+.halo-a{top:-30vmax;right:-22vmax}
+.halo-b{bottom:-32vmax;left:-26vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate3d(-6vmax,7vmax,0) scale(1.15)}}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.stage{position:relative;display:grid;place-items:center;width:100%;max-width:820px;height:clamp(230px,42vh,380px);perspective:900px}
+.compass{position:absolute;width:min(94vw,420px);height:min(94vw,420px);pointer-events:none}
+.ring{fill:none;transform-origin:200px 200px}
+.r1{stroke:var(--ink);stroke-opacity:.16;stroke-dasharray:2 12;animation:spin 60s linear infinite}
+.r2{stroke:var(--magenta);stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:180 90 40 90;animation:spin 22s linear infinite reverse}
+.r3{stroke:var(--ink);stroke-opacity:.12;stroke-dasharray:90 40;animation:spin 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* La carte s'incline ; le logo, lui, garde ses proportions */
+.card{position:relative;width:min(92vw,720px);padding:clamp(14px,3vw,34px);border-radius:28px;background:rgba(255,255,255,.82);box-shadow:0 30px 70px -30px rgba(35,31,32,.35),0 0 0 1px rgba(35,31,32,.06);animation:float 6s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+.logo{display:block;width:100%;height:auto;overflow:hidden}
+
+.leg,.letter{animation-duration:var(--loop);animation-iteration-count:infinite;animation-timing-function:var(--ease);animation-fill-mode:both}
+.leg{animation-name:leg}
+.leg-b{animation-delay:.18s}
+@keyframes leg{0%{opacity:0;transform:translateY(-34px)}12%,88%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(14px)}}
+.letter{animation-name:letter}
+.l1{animation-delay:.70s}.l2{animation-delay:.77s}.l3{animation-delay:.84s}.l4{animation-delay:.91s}.l5{animation-delay:.98s}
+.l6{animation-delay:1.05s}.l7{animation-delay:1.12s}.l8{animation-delay:1.24s}.l9{animation-delay:1.31s}.l10{animation-delay:1.38s}
+@keyframes letter{0%{opacity:0;transform:translateY(22px)}10%{opacity:1;transform:translateY(-3px)}14%,78%{opacity:1;transform:none}86%,100%{opacity:0;transform:translateY(-16px)}}
+.trace{stroke-dasharray:100 200;animation:trace var(--loop) ease-in-out infinite both}
+@keyframes trace{0%,7%{stroke-dashoffset:101}24%,100%{stroke-dashoffset:0}}
+.swoosh{animation:swoosh var(--loop) linear infinite both}
+@keyframes swoosh{0%,6%{opacity:0}8%,89%{opacity:1}97%,100%{opacity:0}}
+.shine{animation:shine var(--loop) ease-in-out infinite both}
+@keyframes shine{0%,36%{transform:translateX(0) skewX(-18deg)}64%,100%{transform:translateX(440px) skewX(-18deg)}}
+
+h1{font-weight:600;font-size:clamp(1.6rem,5.2vw,2.9rem);line-height:1.15;max-width:18em;margin-top:6px}
+h1 em{font-style:normal;color:var(--magenta);white-space:nowrap}
+.lead{margin-top:14px;max-width:34em;color:var(--muted);font-size:clamp(1rem,2.4vw,1.12rem);line-height:1.6}
+.progress{width:min(70vw,260px);height:4px;border-radius:4px;background:rgba(35,31,32,.1);overflow:hidden;margin-top:26px}
+.progress span{display:block;width:40%;height:100%;border-radius:4px;background:var(--magenta);animation:load 2.4s ease-in-out infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.now{margin-top:16px;font-size:.95rem;min-height:3em}
+.now-label{color:var(--muted)}
+#pole{display:inline-block;font-weight:600;transition:opacity .35s,transform .35s}
+#pole.out{opacity:0;transform:translateY(8px)}
+
+.band{overflow:hidden;background:var(--ink);color:#fff;padding:14px 0}
+.track{display:flex;width:max-content;list-style:none;animation:scroll 38s linear infinite}
+.track li{white-space:nowrap;padding:0 22px;font-size:.9rem;letter-spacing:.04em}
+.track li::after{content:"✦";color:var(--magenta);margin-left:44px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+footer{background:var(--ink);color:#b9b2b5;text-align:center;font-size:.78rem;padding:4px 16px calc(14px + env(safe-area-inset-bottom))}
+
+/* Téléphones réglés sur « réduire les animations » : le logo reste animé, en plus doux */
+@media (prefers-reduced-motion:reduce){
+.leg,.letter,.swoosh{animation:breathe 6s ease-in-out infinite alternate}
+.trace,.shine,.halo,.ring,.card,.track,.progress span{animation:none}
+.shine{display:none}
+.track{flex-wrap:wrap;width:auto;justify-content:center}
+.track li[aria-hidden]{display:none}
+}
+@keyframes breathe{from{opacity:.82}to{opacity:1}}
