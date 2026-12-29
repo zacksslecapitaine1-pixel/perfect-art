@@ -34,7 +34,8 @@
   // Fond en profondeur : points et traits, comme un plan qui se dessine
   const canvas = document.getElementById("scene");
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  // Sans la feuille de style, on masque le fond pour que le texte reste lisible
+  if (!ctx || getComputedStyle(canvas).position !== "fixed") { canvas.hidden = true; return; }
   let w, h, dots, px = 0, py = 0, tx = 0, ty = 0;
 
   function resize() {
